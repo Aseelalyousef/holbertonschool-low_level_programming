@@ -3,6 +3,21 @@
 #include "lists.h"
 
 /**
+ * _strlen - calculates the length of a string
+ * @s: string to measure
+ *
+ * Return: length of the string
+ */
+static unsigned int _strlen(const char *s)
+{
+	unsigned int len = 0;
+
+	while (s != NULL && s[len] != '\0')
+		len++;
+	return (len);
+}
+
+/**
  * add_node_end - adds a new node at the end of a list_t list
  * @head: double pointer to the head of the list_t list
  * @str: string to be duplicated and stored in the new node
@@ -12,8 +27,6 @@
 list_t *add_node_end(list_t **head, const char *str)
 {
 	list_t *new_node, *temp;
-	char *dup_str;
-	unsigned int len = 0;
 
 	if (head == NULL)
 		return (NULL);
@@ -22,24 +35,13 @@ list_t *add_node_end(list_t **head, const char *str)
 	if (new_node == NULL)
 		return (NULL);
 
-	if (str != NULL)
+	new_node->str = (str != NULL) ? strdup(str) : NULL;
+	if (str != NULL && new_node->str == NULL)
 	{
-		dup_str = strdup(str);
-		if (dup_str == NULL)
-		{
-			free(new_node);
-			return (NULL);
-		}
-		while (str[len] != '\0')
-			len++;
+		free(new_node);
+		return (NULL);
 	}
-	else
-	{
-		dup_str = NULL;
-	}
-
-	new_node->str = dup_str;
-	new_node->len = len;
+	new_node->len = _strlen(str);
 	new_node->next = NULL;
 
 	if (*head == NULL)
