@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include <string.h>
 #include "store.h"
 
 /**
@@ -21,7 +23,7 @@ void store_init(store_t *st)
  */
 int store_add(store_t *st, session_t *s)
 {
-	store_node_t *cur, *node;
+	node_t *cur, *node;
 
 	if (st == NULL || s == NULL || s->id == NULL)
 	{
@@ -39,7 +41,7 @@ int store_add(store_t *st, session_t *s)
 		}
 	}
 
-	node = malloc(sizeof(store_node_t));
+	node = malloc(sizeof(node_t));
 	if (node == NULL)
 	{
 		session_destroy(s);
@@ -61,7 +63,7 @@ int store_add(store_t *st, session_t *s)
  */
 session_t *store_get(store_t *st, const char *id)
 {
-	store_node_t *cur;
+	node_t *cur;
 
 	if (st == NULL || id == NULL)
 		return (NULL);
@@ -87,7 +89,7 @@ session_t *store_get(store_t *st, const char *id)
  */
 int store_delete(store_t *st, const char *id, session_t **out)
 {
-	store_node_t *cur, *prev = NULL;
+	node_t *cur, *prev = NULL;
 
 	if (st == NULL || id == NULL)
 		return (0);
@@ -123,7 +125,7 @@ int store_delete(store_t *st, const char *id, session_t **out)
  */
 void store_destroy(store_t *st)
 {
-	store_node_t *cur, *next;
+	node_t *cur, *next;
 
 	if (st == NULL)
 		return;
